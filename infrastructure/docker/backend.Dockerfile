@@ -9,6 +9,8 @@ RUN apt-get update \
 RUN python3 -m venv /opt/build && /opt/build/bin/pip install --no-cache-dir "maturin==1.16.0" "uv==0.11.32"
 WORKDIR /src
 COPY engine/ engine/
+# The audited, vendored GTOpen solver the engine's adapter builds against (engine/solver-gtopen).
+COPY third_party/gtopen/ third_party/gtopen/
 RUN /opt/build/bin/maturin build --release --manifest-path engine/riverlab-py/Cargo.toml --out /wheels
 COPY backend/pyproject.toml backend/uv.lock backend/
 RUN cd backend && /opt/build/bin/uv export --frozen --no-dev --no-emit-project \
