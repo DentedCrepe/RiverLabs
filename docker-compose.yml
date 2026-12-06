@@ -30,6 +30,11 @@ services:
       RIVERLAB_CORS_ORIGINS: ${RIVERLAB_CORS_ORIGINS:-}
       RIVERLAB_SOLVER_MAX_MEMORY_MB: ${RIVERLAB_SOLVER_MAX_MEMORY_MB:-2048}
       RIVERLAB_RESULT_STORAGE_DIR: /app/data/solver-results
+      # Optional AI tutor (docs/academy-ai-tutor.md): off unless ANTHROPIC_API_KEY is set in .env.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      RIVERLAB_TUTOR_ENABLED: ${RIVERLAB_TUTOR_ENABLED:-true}
+      RIVERLAB_TUTOR_MODEL: ${RIVERLAB_TUTOR_MODEL:-claude-opus-5-5}
+      RIVERLAB_TUTOR_EFFORT: ${RIVERLAB_TUTOR_EFFORT:-medium}
     volumes:
       - solver-results:/app/data/solver-results
     depends_on:
