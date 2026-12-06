@@ -500,7 +500,7 @@ def status() -> dict[str, Any]:
     import os
 
     if settings.anthropic_api_key is None and not (
-        os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")
+        os.environ.get("ANTHROPIC_API_KEY", "").strip() or os.environ.get("ANTHROPIC_AUTH_TOKEN", "").strip()
     ):
         return {
             "available": False,

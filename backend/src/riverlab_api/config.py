@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, PostgresDsn, SecretStr, model_validator
+from pydantic import Field, PostgresDsn, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PLACEHOLDER_PASSWORD = "change-me-local-only"  # noqa: S105 - the value we refuse
@@ -44,6 +44,13 @@ class Settings(BaseSettings):
     anthropic_api_key: SecretStr | None = Field(default=None, validation_alias="ANTHROPIC_API_KEY")
     tutor_model: str = "claude-opus-5-5"
     tutor_effort: Literal["low", "medium", "high"] = "medium"
+
+    @field_validator("anthropic_api_key", mode="before")
+    @classmethod
+    def _blank_key_is_no_key(cls, v: object) -> object:
+        # `ANTHROPIC_API_KEY=` (as in .env.example, or passed through by Docker Compose) means none.
+        return None if isinstance(v, str) and not v.strip() else v
+
     academy_sync_on_startup: bool = True
 
     @model_validator(mode="after")

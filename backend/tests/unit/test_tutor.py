@@ -88,3 +88,17 @@ def test_every_eval_case_has_engine_backed_expectations() -> None:
         },
     )
     assert all(ok.values()), ok
+
+
+def test_a_blank_api_key_means_no_tutor(monkeypatch: pytest.MonkeyPatch) -> None:
+    from riverlab_api.config import Settings
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
+    monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
+    assert Settings().anthropic_api_key is None
+    monkeypatch.setattr(tutor, "get_settings", lambda: Settings())
+    status = tutor.status()
+    assert status["available"] is False
+    assert "ANTHROPIC_API_KEY" in status["reason"]
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    assert Settings().anthropic_api_key is not None

@@ -47,6 +47,9 @@ in [`docs/adr/`](docs/adr).
 ## Quick start
 
 ### Option A: everything in Docker
+Step by step for Windows, Mac and Linux, for people who don't write code:
+[`docs/install-pc.md`](docs/install-pc.md).
+
 ```bash
 cp .env.example .env          # then change POSTGRES_PASSWORD (and the URLs that contain it)
 docker compose up --build

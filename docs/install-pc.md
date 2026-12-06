@@ -61,7 +61,7 @@ In the terminal, in the RiverLab folder:
 docker compose up --build
 ```
 The first time this downloads and compiles everything (15–40 minutes; lots of text scrolls
-past, which is normal). When you see the web app report that it is ready, open
+past, which is normal). When a line like `frontend-1  | ✓ Ready` appears, open
 **http://localhost:3000** in your browser.
 
 Leave that terminal window open while you use RiverLab.
